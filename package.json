@@ -1,0 +1,10 @@
+{
+  "name": "waya-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Waya — utilities and lifestyle payments for Nigeria (front-end prototype)",
+  "scripts": {
+    "dev": "npx --yes serve@14.2.4 public -l 3000",
+    "deploy": "npx --yes vercel@39.3.0 --prod"
+  }
+}
