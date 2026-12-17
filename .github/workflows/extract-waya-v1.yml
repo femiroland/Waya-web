@@ -16,7 +16,7 @@ jobs:
 
       - name: Extract Waya V1
         run: |
-          ZIP_FILE="waya-V1(1).zip"
+          ZIP_FILE="waya-v1.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ZIP file not found"
