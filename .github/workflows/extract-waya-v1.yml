@@ -1,6 +1,9 @@
 name: Extract Waya V1
 
 on:
+  push:
+    branches:
+      - waya-v1
   workflow_dispatch:
 
 permissions:
