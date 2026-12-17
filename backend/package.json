@@ -1,0 +1,28 @@
+{
+  "name": "waya-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Waya API: PostgreSQL-backed double-entry wallet ledger, Paystack funding, utility-provider adapters, admin API. TypeScript run natively by Node >= 22.18.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:sqlite": "TEST_DB=sqlite node --test \"test/*.test.ts\"",
+    "test:pg": "TEST_DB=postgres node --test --test-concurrency=1 \"test/*.test.ts\"",
+    "e2e": "node e2e/browser-smoke.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "gen:schema": "node scripts/gen-schema.ts",
+    "migrate": "node scripts/migrate.ts",
+    "bootstrap-admin": "node scripts/bootstrap-admin.ts"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "@types/node": "^22.10.0"
+  }
+}

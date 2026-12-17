@@ -1,0 +1,23 @@
+# Render blueprint: API + managed PostgreSQL. Secrets marked sync:false are entered once in the Render dashboard.
+databases:
+  - name: waya-db
+    plan: basic-256mb          # use a plan with point-in-time recovery for production
+    postgresMajorVersion: "16"
+services:
+  - type: web
+    name: waya-api
+    runtime: docker
+    rootDir: backend
+    healthCheckPath: /health/ready
+    autoDeploy: false          # promote deliberately
+    envVars:
+      - { key: WAYA_ENV, value: production }
+      - { key: DATABASE_URL, fromDatabase: { name: waya-db, property: connectionString } }
+      - { key: DATABASE_SSL, value: "true" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: SECRETS_MASTER_KEY, sync: false }
+      - { key: CORS_ORIGINS, value: "https://usewaya.com" }
+      - { key: ADMIN_ORIGINS, value: "https://admin.usewaya.com" }
+      - { key: PUBLIC_WEB_URL, value: "https://usewaya.com" }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: LIVE_FUNDS_ENABLED, value: "false" }

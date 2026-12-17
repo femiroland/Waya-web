@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Waya Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='%23B8E43A' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="lf" class="card login-card" autocomplete="off">
+    <div class="logo">Waya<b>.</b> <span class="mu">admin</span></div>
+    <label>Email<input id="le" type="email" autocomplete="username" required></label>
+    <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+    <label id="ltw" hidden>Authenticator code<input id="lt" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+    <p id="lerr" class="err" role="alert"></p>
+    <button class="btn pri" type="submit">Sign in</button>
+  </form>
+</div>
+<div id="enroll" class="login" hidden>
+  <div class="card login-card">
+    <div class="logo">Set up two-factor</div>
+    <p class="mu">Administrator accounts must use an authenticator app. Add this key to Google Authenticator, 1Password, Authy or similar, then enter the 6-digit code.</p>
+    <p>Key: <code id="esec"></code></p><p class="mu small">otpauth link: <code id="eurl" class="small"></code></p>
+    <label>Code<input id="ecode" inputmode="numeric" maxlength="6"></label><p id="eerr" class="err" role="alert"></p>
+    <button class="btn pri" id="econfirm">Confirm and sign in again</button>
+  </div>
+</div>
+<div id="app" hidden>
+  <aside><div class="logo">Waya<b>.</b> <span class="mu">admin</span></div><nav id="nav"></nav><div class="who"><span id="who" class="mu small"></span><button class="btn" id="out">Sign out</button></div></aside>
+  <main><header><h1 id="title"></h1><span id="envb" class="pill"></span></header><section id="view"></section></main>
+</div>
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>
