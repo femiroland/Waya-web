@@ -31,7 +31,7 @@ jobs:
           cp -a /tmp/waya-v1/. .
           rm "$ZIP_FILE"
 
-            - name: Save extracted files
+      - name: Save extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
