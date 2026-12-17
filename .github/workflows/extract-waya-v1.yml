@@ -1,0 +1,37 @@
+name: Extract Waya V1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Extract Waya V1
+        run: |
+          ZIP_FILE="waya-V1(1).zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ZIP file not found"
+            exit 1
+          fi
+
+          mkdir -p /tmp/waya-v1
+          unzip -o "$ZIP_FILE" -d /tmp/waya-v1
+          cp -a /tmp/waya-v1/. .
+          rm "$ZIP_FILE"
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Waya V1 project" || echo "No changes to commit"
+          git push
