@@ -4,7 +4,7 @@
   "headers": [{
     "source": "/(.*)",
     "headers": [
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.usewaya.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' connect-src 'self' https://waya-api-vxkv.onrender.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" },
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "X-Frame-Options", "value": "DENY" },
       { "key": "Referrer-Policy", "value": "no-referrer" },
